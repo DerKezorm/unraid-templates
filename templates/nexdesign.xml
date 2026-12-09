@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>nexdesign</Name>
+  <Repository>ghcr.io/derkezorm/nexdesign</Repository>
+  <Registry>https://github.com/DerKezorm/nexdesign/pkgs/container/nexdesign</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/DerKezorm/nexdesign/issues</Support>
+  <GitHub>https://github.com/DerKezorm/nexdesign</GitHub>
+  <ReadMe>https://github.com/DerKezorm/nexdesign#readme</ReadMe>
+  <Branch>
+    <Tag>latest</Tag>
+    <TagDescription>Latest stable release.</TagDescription>
+  </Branch>
+  <Project>https://github.com/DerKezorm/nexdesign</Project>
+  <Overview>Design graphics on your own server: posts and stories, flyers and posters, cards, slides and moving pictures, for a family, a club or a small team. One container, SQLite, and a look of its own.&#13;&#13;A thousand built-in templates in German and English, in 44 formats from an Instagram story to an A2 poster, some of them moving. The workbench has text with Google Fonts and fonts of your own, shapes, photo frames, tables, charts, QR codes, drawing and thousands of icons, illustrations and emoji; color palettes and font pairs in a click, removing backgrounds in the browser, animations, transitions and a timeline. Download as PNG, JPG, WebP, print PDF, PowerPoint, MP4, WebM or GIF, or present full screen with a presenter view.&#13;&#13;Designs and folders are shared with other accounts or through a link for guests, with comments and versions. Brand sets keep colors, fonts and logos at hand. Free photos come from Openverse, and with your own keys from Pexels, Pixabay and Unsplash, or from your Immich server; an AI provider of your choice rewrites and fills texts. nexnotes and nexlore insert designs into notes. A REST API and an MCP server, English and German, installable as a web app.&#13;&#13;Accounts come by invitation, with a second factor, passkeys and sign-in through OpenID Connect providers. Backups run every night and can be downloaded and restored. This is an early release: keep a backup and open an issue when something is wrong.</Overview>
+  <Category>Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/DerKezorm/unraid-templates/main/templates/nexdesign.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/DerKezorm/unraid-templates/main/icons/nexdesign.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <Date>2026-12-09</Date>
+  <Description>Design graphics on your own server from a thousand templates: posts, flyers, cards, slides and moving pictures, downloaded as an image, PDF, PowerPoint or video.&#13;&#13;Open the WebUI and create the first account; it becomes the operator. It needs the setup code from the container log (click the nexdesign icon, then Logs), a new one at every start until nexdesign is set up. To choose the code yourself, set Setup Code below. Further accounts come by invitation.&#13;&#13;Guests open shared links over the address in Public URL: put nexdesign behind a reverse proxy with TLS, then set Public URL and Trusted Proxies.&#13;&#13;All data lives under /data: the SQLite database, images, fonts, secret.key, backups, logs and your own languages. Keep it on a local disk, never on an SMB or NFS share, because SQLite locking is not reliable over network filesystems. nexdesign makes its own backup every night at 03:00 in the server's time zone.&#13;&#13;Set PUID and PGID to the user that should own the files. 99 and 100 are the Unraid defaults and work out of the box.</Description>
+  <Networking>
+    <Mode>bridge</Mode>
+    <Publish>
+      <Port>
+        <HostPort>[PORT:8690]</HostPort>
+        <ContainerPort>8000</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/user/appdata/nexdesign</HostDir>
+      <ContainerDir>/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable><Value>99</Value><Name>PUID</Name><Mode/></Variable>
+    <Variable><Value>100</Value><Name>PGID</Name><Mode/></Variable>
+    <Variable><Value/><Name>TZ</Name><Mode/></Variable>
+    <Variable><Value/><Name>NEXDESIGN_SETUP_TOKEN</Name><Mode/></Variable>
+    <Variable><Value/><Name>NEXDESIGN_PUBLIC_URL</Name><Mode/></Variable>
+    <Variable><Value/><Name>NEXDESIGN_TRUSTED_PROXIES</Name><Mode/></Variable>
+    <Variable><Value/><Name>NEXDESIGN_PORT</Name><Mode/></Variable>
+    <Variable><Value/><Name>NEXDESIGN_SECRET_KEY</Name><Mode/></Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="WebUI Port" Target="8000" Default="8690" Mode="tcp" Description="Port you reach nexdesign at. Container port: 8000" Type="Port" Display="always" Required="true" Mask="false">8690</Config>
+  <Config Name="Data (Container Path: /data)" Target="/data" Default="/mnt/user/appdata/nexdesign" Mode="rw" Description="Holds the SQLite database, images, fonts, the key secret.key, backups, logs and your own languages. Keep it on a local disk, not on a network share." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/nexdesign</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User id that should own the files in /data. 99 is the Unraid default." Type="Variable" Display="always" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group id that should own the files in /data. 100 is the Unraid default." Type="Variable" Display="always" Required="true" Mask="false">100</Config>
+  <Config Name="Time Zone" Target="TZ" Default="" Mode="" Description="The server's time zone, for example Europe/Berlin: the nightly backup runs at 03:00 in it. Leave blank for UTC." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Setup Code" Target="NEXDESIGN_SETUP_TOKEN" Default="" Mode="" Description="The code the first account needs to become the operator, at least 16 characters. Leave blank: nexdesign makes a new one at every start until it is set up and writes it to the container log." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Public URL" Target="NEXDESIGN_PUBLIC_URL" Default="" Mode="" Description="The address people use to reach nexdesign, for example https://design.example.com when it sits behind a reverse proxy. Used for invitation links, links for guests and the return address of OpenID Connect. Leave blank to take the address of the request; the setting in the interface wins when set." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trusted Proxies" Target="NEXDESIGN_TRUSTED_PROXIES" Default="" Mode="" Description="Addresses or networks of your reverse proxies, comma separated, for example 172.16.0.0/12. Only their X-Forwarded-For and X-Forwarded-Proto are believed; without it every sign-in seems to come from the proxy and the brake against password guessing cannot tell people apart." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Container Port (host networking only)" Target="NEXDESIGN_PORT" Default="" Mode="" Description="Leave this empty unless you switched Network Type to Host. In bridge mode the WebUI Port above already does the job and setting this will break it, because the mapping still points at 8000. On host networking the port inside the container is the port on your server, so use this to move nexdesign off 8000 if something else is already there." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Secret Key" Target="NEXDESIGN_SECRET_KEY" Default="" Mode="" Description="Protects the server-side secrets (keys of photo services and AI providers, client secrets of sign-in providers, the mail password, the seeds of second factors). Leave blank: nexdesign creates one on first start and keeps it in /data/secret.key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
