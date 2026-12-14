@@ -23,6 +23,7 @@ alongside the apps themselves.
 | [nextime](templates/nextime.xml) | A calendar for families and small groups on your own server: own and shared calendars, iCloud, Google and CalDAV in one place, and a CalDAV server for iPhone and Android. | [DerKezorm/nextime](https://github.com/DerKezorm/nextime) |
 | [nexfolk](templates/nexfolk.xml) | Contacts for families and small groups on your own server: several address books per person, shared to read or to change, birthdays in view, and a CardDAV server for iPhone and Android. | [DerKezorm/nexfolk](https://github.com/DerKezorm/nexfolk) |
 | [nexdesign](templates/nexdesign.xml) | Design graphics on your own server from a thousand templates: posts, flyers, cards, slides and moving pictures, shared with others and downloaded as an image, PDF, PowerPoint or video. | [DerKezorm/nexdesign](https://github.com/DerKezorm/nexdesign) |
+| [nextrans](templates/nextrans.xml) | Hand over files for a while on your own server: drawers that expire by themselves, shared with accounts or through a link for guests, with a mailbox for people without an account and an app for iPhone and iPad. | [DerKezorm/nextrans](https://github.com/DerKezorm/nextrans) |
 
 ## Installing from Community Applications
 
@@ -59,7 +60,8 @@ Problems with an app itself belong in that app's own repository: for Nexview tha
 [DerKezorm/nextasks/issues](https://github.com/DerKezorm/nextasks/issues), for nextime
 [DerKezorm/nextime/issues](https://github.com/DerKezorm/nextime/issues), for nexfolk
 [DerKezorm/nexfolk/issues](https://github.com/DerKezorm/nexfolk/issues), for nexdesign
-[DerKezorm/nexdesign/issues](https://github.com/DerKezorm/nexdesign/issues).
+[DerKezorm/nexdesign/issues](https://github.com/DerKezorm/nexdesign/issues), for nextrans
+[DerKezorm/nextrans/issues](https://github.com/DerKezorm/nextrans/issues).
 
 ## Licence
 
